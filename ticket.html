@@ -15,9 +15,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./CSS/style.css">
-    <link rel="stylesheet" href="./CSS/style_hallCinema.css">
-    <link rel="stylesheet" href="./CSS/style_ticket.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style_hallCinema.css">
+    <link rel="stylesheet" href="./css/style_ticket.css">
 
 </head>
 
@@ -29,7 +29,7 @@
                 <!-- Logo -->
                 <div class="col-5 col-lg-3">
                     <div class="brand_logo">
-                        <a href="#" class="header-icon">
+                        <a href="./index.html" class="header-icon">
                             <i class="fa-solid fa-film"></i>
                             relax <span>Cinema</span>
                         </a>
@@ -124,7 +124,7 @@
 
             <div class="ticket_brand">
                 <h3 class="fw-bold mb-3">TICKET PRICE</h3>
-                <p class="text">Choose the ticket that fits you and enjoy the moive</p>
+                <p class="text">Choose the ticket that fits you and enjoy the movie</p>
             </div>
 
 
@@ -195,78 +195,38 @@
             <p class="ticket_sent">Relax Cinema Cambodia,<br>The Best from Korean & American</p> -->
 
             <!-- =================== ticket price ================= -->
-            <h3 class="feel_title"><i class="fa-solid fa-ticket"></i>Ticket Price</h3>
+            <h3 class="feel_title"><i class="fa-solid fa-ticket"></i>Ticket Price Calculator</h3>
                 <div class="feel_p">
-                    Choose format and date to see ticket prices. 
+                    Choose format and day (or exact date) to calculate ticket prices.
                 </div>
 
+            <div class="row g-3 align-items-end mb-3">
+                <div class="col-12 col-md-4">
+                    <label for="ticketDate" class="text d-block ms-0">Exact Date (Optional)</label>
+                    <input type="date" id="ticketDate" class="form-control bg-dark text-light border-secondary">
+                </div>
+                <div class="col-12 col-md-8">
+                    <div id="pricePeriod" class="price-period mb-0">Weekday Price (Mon - Thu)</div>
+                </div>
+            </div>
+
             <p class="text">Select movie format</p>
-            <div class="type_format">
-                <button class="format_btn" id="">2D</button>
-                <button class="format_btn" id="">3D</button>
-                <button class="format_btn" id="">IMAX</button>
-                <button class="format_btn" id="">4DX</button>
+            <div class="type_format flex-wrap" id="ticketFormatBtns">
+                <button type="button" class="format_btn active" data-format="2D">2D</button>
+                <button type="button" class="format_btn" data-format="3D">3D</button>
+                <button type="button" class="format_btn" data-format="IMAX">IMAX</button>
+                <button type="button" class="format_btn" data-format="4DX">4DX</button>
             </div>
 
             <p class="text">Select Pricing Day</p>
-            <div class="type_format">
-                <button class="format_btn">Mon-Thu</button>
-                <button class="format_btn">Weekend & Holiday</button>
+            <div class="type_format flex-wrap" id="ticketDayBtns">
+                <button type="button" class="format_btn active" data-day="weekday">Mon-Thu</button>
+                <button type="button" class="format_btn" data-day="weekend">Weekend &amp; Holiday</button>
             </div>
 
             <!-- ================== type card price ==================== -->
             <div class="type_body">
-                <div class="row g-3">
-
-                    <div class="col-6 col-md-6 col-lg-6">
-                        <div class="type_card">
-                            <div class="type_icon"><i class="fa-regular fa-face-smile"></i> Child</div>
-                            
-                            <div class="type_price">Price : 
-                                <span class="foot_price" id="">$3.00</span>
-                            </div>
-                            <div class="type_subtitle">1 person . <span id="">2D</span></div>
-
-                        </div>
-                    </div>
-
-                    <div class="col-6 col-md-6 col-lg-6">
-                        <div class="type_card">
-                            <div class="type_icon"><i class="fa-solid fa-user"></i> Adult</div>
-                            
-                            <div class="type_price">Price : 
-                                <span class="foot_price" id="">$5.50</span>
-                            </div>
-                            <div class="type_subtitle">1 person . <span id="">2D</span></div>
-
-                        </div>
-                    </div>
-
-                    <div class="col-6 col-md-6 col-lg-6">
-                        <div class="type_card">
-                            <div class="type_icon"><i class="fa-solid fa-heart"></i> Couple</div>
-                            
-                            <div class="type_price">Price : 
-                                <span class="foot_price" id="">$9.50</span>
-                            </div>
-                            <div class="type_subtitle">2 person . <span id="">2D</span></div>
-
-                        </div>
-                    </div>
-
-                    <div class="col-6 col-md-6 col-lg-6">
-                        <div class="type_card">
-                            <div class="type_icon"><i class="fa-solid fa-people-roof"></i> Family</div>
-                            
-                            <div class="type_price">Price : 
-                                <span class="foot_price" id="">$15.00</span>
-                            </div>
-                            <div class="type_subtitle">4 person . <span id="">2D</span></div>
-
-                        </div>
-                    </div>
-                    
-                </div>
+                <div class="row g-3" id="ticketPrices"></div>
             </div>
 
         </div>
@@ -290,42 +250,48 @@
 
             <!--============= How to Buy ================= -->
             <div class="main_feel">
-                <h3 class="feel_title"><i class="fa-regular fa-circle-question"></i></i>How to Buy</h3>
+                <h3 class="feel_title"><i class="fa-regular fa-circle-question"></i>How to Buy</h3>
 
                 <div class="feel_bodycard mb-4">
                     <div class="row g-4">
 
                         <div class="col-12 col-md-4 col-lg-4">
-                            <button class="feel_card">
-                                <div class="feel_icon">
-                                    <i class="fa-solid fa-film"></i>
-                                </div>
+                            <a href="./list_moives.html" class="movie-card-link h-100">
+                                <div class="feel_card">
+                                    <div class="feel_icon">
+                                        <i class="fa-solid fa-film"></i>
+                                    </div>
 
-                                <h3 class="feel_letter">1. Choose a movie</h3>
-                                <div class="food_subtitle">Pick your movie and the show time</div>
-                            </button>
+                                    <h3 class="feel_letter">1. Choose a movie</h3>
+                                    <div class="food_subtitle">Pick your movie and the showtime</div>
+                                </div>
+                            </a>
                         </div>
 
                         <div class="col-6 col-md-4 col-lg-4">
-                            <button class="feel_card">
-                                <div class="feel_icon">
-                                    <i class="fa-solid fa-chair"></i>
-                                </div>
+                            <a href="./moive_detail_trailer.html?id=1#bookingSection" class="movie-card-link h-100">
+                                <div class="feel_card">
+                                    <div class="feel_icon">
+                                        <i class="fa-solid fa-chair"></i>
+                                    </div>
 
-                                <h3 class="feel_letter">2. Choose your seat</h3>
-                                <div class="food_subtitle">Tell us your ticket type and seats.</div>
-                            </button>
+                                    <h3 class="feel_letter">2. Choose your seat</h3>
+                                    <div class="food_subtitle">Tell us your ticket type and seats.</div>
+                                </div>
+                            </a>
                         </div>
 
                         <div class="col-6 col-md-4 col-lg-4">
-                            <button class="feel_card">
-                                <div class="feel_icon">
-                                    <i class="fa-solid fa-credit-card"></i>
-                                </div>
+                            <a href="./moive_detail_trailer.html?id=1#bookingSection" class="movie-card-link h-100">
+                                <div class="feel_card">
+                                    <div class="feel_icon">
+                                        <i class="fa-solid fa-credit-card"></i>
+                                    </div>
 
-                                <h3 class="feel_letter">3. Pay and enjoy</h3>
-                                <div class="food_subtitle">Pay at the Cinema counter and enjoy the moive </div>
-                            </button>
+                                    <h3 class="feel_letter">3. Pay and enjoy</h3>
+                                    <div class="food_subtitle">Pay online or at the cinema counter and enjoy the movie</div>
+                                </div>
+                            </a>
                         </div>
 
                     </div>
@@ -424,6 +390,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/movie-data.js"></script>
     <script src="./js/app.js"></script>
 </body>
 

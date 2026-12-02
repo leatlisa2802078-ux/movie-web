@@ -11,8 +11,8 @@
     <!-- link font -->
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="./CSS/style.css">
-    <link rel="stylesheet" href="./CSS/style_listmoives.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style_listmoives.css">
     
 </head>
 <body>
@@ -23,7 +23,7 @@
                 <!-- Logo -->
                 <div class="col-5 col-lg-3">
                     <div class="brand_logo">
-                        <a href="#" class="header-icon">
+                        <a href="./index.html" class="header-icon">
                             <i class="fa-solid fa-film"></i>
                             relax <span>Cinema</span>
                         </a>
@@ -92,18 +92,20 @@
     <main>
         <div class="container">
             <section class="main_hero">
-                <div class="main_option">
+                <div class="main_option flex-wrap gap-2">
                     <div class="option_letter">
-                        <h3>ALL MOVIES</h3> <span id="count_moive"> count movies</span>
+                        <h3>UPCOMING MOVIES</h3> <span id="count_moive">0 movies</span>
                     </div>
-                    <div class="btn border-0">
-                        <select name="language" id="language">
-                            <option value="all_Gerneres">All Generes</option>
-                            <option value="action">Action</option>
-                            <option value="animation">Animation</option>
-                            <option value="comedy">Comedy</option>
-                            <option value="horror">Horror</option>
-                            <option value="romance">Romance</option>
+                    <div class="d-flex align-items-center gap-2">
+                        <select name="genreFilter" id="genreFilter" class="form-select bg-dark text-light border-secondary">
+                            <option value="All">All Genres</option>
+                            <option value="Action">Action</option>
+                            <option value="Animation">Animation</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Drama">Drama</option>
                         </select>
                     </div>  
                 </div>
@@ -112,36 +114,8 @@
 
             <!-- ================= Card Movies =================== -->
             <div class="card_body mb-5">
-                <div class="row g-3">
-
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <article class="card_box">
-                            <div class="card_image">
-
-                                <div class="box_image">
-                                    <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSZGo_BVX5jB3wpUvWXqiPWdUbYO8ZLYfsMaNzXzGmKW0JW-ewn" alt="Image Movie">
-                                </div>
-                                
-                                <div class="box_iconImage">
-                                    <span class="box_screen format-3d">3D</span>
-
-                                    <span class="box_heart"><a href="#"><i class="fa-regular fa-heart"></i></a></span>
-                                </div>
-
-                            </div>
-                            
-                            <div class="box_text">
-                                <div class="box_detail">
-                                    <div class="text_date">02 Dec 2026</div>
-                                    <div class="text_duration">2h 30mn</div>
-                                </div>
-                                <div class="text_yearMovies">2010 . Action</div>
-                                <div class="text_titleMovie">Marvel's The Avengers</div>
-                            </div>
-                        </article>
-                    </div>
-                    
-                </div>
+                <div class="row g-3" id="upcomingListContainer"></div>
+                <p class="fav_text d-none" id="upcomingEmptyState">No Upcoming Movies Found</p>
             </div>
         </div>
     </main>
@@ -210,6 +184,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/movie-data.js"></script>
     <script src="./js/app.js"></script>
 
 </body>

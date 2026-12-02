@@ -15,8 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./CSS/style.css">
-    <link rel="stylesheet" href="./CSS/style_ticket.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style_ticket.css">
 </head>
 
 <body>
@@ -27,7 +27,7 @@
                 <!-- Logo -->
                 <div class="col-5 col-lg-3">
                     <div class="brand_logo">
-                        <a href="#" class="header-icon">
+                        <a href="./index.html" class="header-icon">
                             <i class="fa-solid fa-film"></i>
                             relax <span>Cinema</span>
                         </a>
@@ -163,8 +163,23 @@
             <!-- ================= Menu food and Drink ================= -->
             <div class="container mb-4">
                 <section class="menu_food">
-                    <div class="menu_logo">
-                        <i class="fa-solid fa-utensils"></i> Menu
+                    <div class="menu_logo d-flex justify-content-between align-items-center flex-wrap w-100">
+                        <div><i class="fa-solid fa-utensils"></i> Menu</div>
+                        <small class="fs-6 text-secondary fw-normal">Click "+ Add" to estimate your snack order</small>
+                    </div>
+
+                    <div id="fnbOrderBar" class="fnb-cart-bar mt-3 d-none">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <strong class="text-warning"><i class="fa-solid fa-bag-shopping me-2"></i>Your F&amp;B Selection:</strong>
+                                <span id="fnbCartSummary" class="ms-2">0 items</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-bold fs-5 text-warning" id="fnbCartTotal">$0.00</span>
+                                <button type="button" id="fnbClearBtn" class="btn btn-sm btn-outline-light">Clear</button>
+                                <a href="./list_moives.html" class="btn btn-sm btn-danger fw-bold">Book Movie + Snacks</a>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- ============= body Card food & drink ============== -->
@@ -379,6 +394,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/movie-data.js"></script>
     <script src="./js/app.js"></script>
 
 </body>

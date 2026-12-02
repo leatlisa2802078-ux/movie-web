@@ -23,9 +23,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./CSS/style.css" />
-    <link rel="stylesheet" href="./CSS/style_location.css" />
-    <link rel="stylesheet" href="./CSS/style.introduction.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/style_location.css" />
+    <link rel="stylesheet" href="./css/style.introduction.css" />
   </head>
   <body>
     <header class="main-header sticky-top" data-bs-theme="dark">
@@ -34,7 +34,7 @@
           <!-- Logo -->
           <div class="col-5 col-lg-3">
             <div class="brand_logo">
-              <a href="#" class="header-icon">
+              <a href="./index.html" class="header-icon">
                 <i class="fa-solid fa-film"></i>
                 relax <span>Cinema</span>
               </a>
@@ -135,18 +135,19 @@
             <div class="search-box text">
               <input
                 type="search"
+                id="cinemaSearchInput"
                 class="search"
                 placeholder="Search Location cinema near your house"
               />
-              <a href="#" class="search-icon">
+              <a href="#" class="search-icon" id="cinemaSearchBtn">
                 <i class="fa-solid fa-magnifying-glass"></i>
               </a>
             </div>
           </div>
 
           <div class="loca_loyout">
-            <div class="row g-3">
-              <div class="col-12 col-md-6 col-lg-4">
+            <div class="row g-3" id="cinemaListRow">
+              <div class="col-12 col-md-6 col-lg-4 cinema-card-col" data-name="eden garden mall phnom penh">
                 <article class="loyout_box">
                   <div class="loyout_img">
                     <img
@@ -160,7 +161,7 @@
                       <span class="icon_red">
                         <i class="fa-solid fa-location-dot"></i>
                       </span>
-                      <span>Address : Edden Garden, Phnom Penh</span>
+                      <span>Address : Eden Garden, Phnom Penh</span>
                     </div>
 
                     <div>
@@ -177,18 +178,25 @@
                       <span>096 932 5235</span>
                     </div>
 
-                    <button class="btn btn-primary w-100 mt-1">
+                    <div class="d-flex gap-2 mt-2">
                       <a
-                        class="btn_link"
+                        class="btn btn-primary flex-fill"
+                        target="_blank"
+                        rel="noopener"
                         href="https://maps.app.goo.gl/wM7hnTJdfXbUZm5F9"
                         >View Map</a
                       >
-                    </button>
+                      <a
+                        class="btn btn-outline-danger flex-fill"
+                        href="./list_moives.html"
+                        >Showtimes</a
+                      >
+                    </div>
                   </div>
                 </article>
               </div>
 
-              <div class="col-12 col-md-6 col-lg-4">
+              <div class="col-12 col-md-6 col-lg-4 cinema-card-col" data-name="271 mega mall chip mong phnom penh">
                 <article class="loyout_box">
                   <div class="loyout_img">
                     <img
@@ -197,7 +205,7 @@
                       alt="location_cinema"
                     />
                   </div>
-                  <h3 class="loyout_title">Cinema: 271 Mage Mall</h3>
+                  <h3 class="loyout_title">Cinema: 271 Mega Mall</h3>
                   <div class="loyout_subtitle">
                     <div>
                       <span class="icon_red">
@@ -218,20 +226,27 @@
                         ><i class="fa-solid fa-phone"></i
                       ></span>
                       <span>096 932 5235</span>
+                    </div>
 
-                      <button class="btn btn-primary w-100 mt-1">
-                        <a
-                          class="btn_link"
-                          href="https://maps.app.goo.gl/yxCfoptaaneDudTk9"
-                          >View Map</a
-                        >
-                      </button>
+                    <div class="d-flex gap-2 mt-2">
+                      <a
+                        class="btn btn-primary flex-fill"
+                        target="_blank"
+                        rel="noopener"
+                        href="https://maps.app.goo.gl/yxCfoptaaneDudTk9"
+                        >View Map</a
+                      >
+                      <a
+                        class="btn btn-outline-danger flex-fill"
+                        href="./list_moives.html"
+                        >Showtimes</a
+                      >
                     </div>
                   </div>
                 </article>
               </div>
 
-              <div class="col-12 col-md-6 col-lg-4">
+              <div class="col-12 col-md-6 col-lg-4 cinema-card-col" data-name="k mall phnom penh">
                 <article class="loyout_box">
                   <div class="loyout_img">
                     <img
@@ -263,18 +278,25 @@
                       <span>096 932 5235</span>
                     </div>
 
-                    <button class="btn btn-primary w-100 mt-1">
+                    <div class="d-flex gap-2 mt-2">
                       <a
-                        class="btn_link"
+                        class="btn btn-primary flex-fill"
+                        target="_blank"
+                        rel="noopener"
                         href="https://maps.app.goo.gl/bh649PNBvGAhj5Be6"
                         >View Map</a
                       >
-                    </button>
+                      <a
+                        class="btn btn-outline-danger flex-fill"
+                        href="./list_moives.html"
+                        >Showtimes</a
+                      >
+                    </div>
                   </div>
                 </article>
               </div>
 
-              <div class="col-12 col-md-6 col-lg-4">
+              <div class="col-12 col-md-6 col-lg-4 cinema-card-col" data-name="sen sok mall phnom penh">
                 <article class="loyout_box">
                   <div class="loyout_img">
                     <img
@@ -306,18 +328,25 @@
                       <span>096 932 5235</span>
                     </div>
 
-                    <button class="btn btn-primary w-100 mt-1">
+                    <div class="d-flex gap-2 mt-2">
                       <a
-                        class="btn_link"
+                        class="btn btn-primary flex-fill"
+                        target="_blank"
+                        rel="noopener"
                         href="https://maps.app.goo.gl/gRhvCvWWZi6gudpw7"
                         >View Map</a
                       >
-                    </button>
+                      <a
+                        class="btn btn-outline-danger flex-fill"
+                        href="./list_moives.html"
+                        >Showtimes</a
+                      >
+                    </div>
                   </div>
                 </article>
               </div>
 
-              <div class="col-12 col-md-6 col-lg-4">
+              <div class="col-12 col-md-6 col-lg-4 cinema-card-col" data-name="the olympia mall phnom penh">
                 <article class="loyout_box">
                   <div class="loyout_img">
                     <img
@@ -349,17 +378,25 @@
                       <span>096 932 5235</span>
                     </div>
 
-                    <button class="btn btn-primary w-100 mt-1">
+                    <div class="d-flex gap-2 mt-2">
                       <a
-                        class="btn_link"
+                        class="btn btn-primary flex-fill"
+                        target="_blank"
+                        rel="noopener"
                         href="https://maps.app.goo.gl/XaPT3L51hbASXQSq9"
                         >View Map</a
                       >
-                    </button>
+                      <a
+                        class="btn btn-outline-danger flex-fill"
+                        href="./list_moives.html"
+                        >Showtimes</a
+                      >
+                    </div>
                   </div>
                 </article>
               </div>
             </div>
+            <p class="fav_text d-none" id="cinemaEmptyState">No Cinema Location Found</p>
           </div>
         </div>
       </div>
@@ -509,6 +546,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/movie-data.js"></script>
     <script src="./js/app.js"></script>
   </body>
 </html>

@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- link font -->
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./CSS/style.css">
-    <link rel="stylesheet" href="./CSS/style.introduction.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.introduction.css">
 </head>
 <body>
     <header class="main-header sticky-top" data-bs-theme="dark">
@@ -21,7 +21,7 @@
                 <!-- Logo -->
                 <div class="col-5 col-lg-3">
                     <div class="brand_logo">
-                        <a href="#" class="header-icon">
+                        <a href="./index.html" class="header-icon">
                             <i class="fa-solid fa-film"></i>
                             relax <span>Cinema</span>
                         </a>
@@ -106,7 +106,7 @@
                 </ul>
             </nav>
 
-            <h3 class="fw-bold mb-3">Contact Infor</h3>
+            <h3 class="fw-bold mb-3">Contact Info</h3>
 
             <div class="row g-4 mb-4">
                 <div class="col-12 col-lg-6">
@@ -124,7 +124,7 @@
                                 <span>Information@relax_cinema.com</span> 
                             </a>
 
-                            <a class="contact_item" href="email:horsenghong37@gmail.com">
+                            <a class="contact_item" href="mailto:horsenghong37@gmail.com">
                                 <span class="contact_icon icon_pink"><i class="fa-regular fa-envelope"></i></span>
                                 <span>relaxcinema@gmail.com</span> 
                             </a>
@@ -142,12 +142,12 @@
                                 <span>096 932 5235</span> 
                             </a>
                            
-                            <a class="contact_item" href="tel:+855969325235">
+                            <a class="contact_item" href="https://web.telegram.org/k/" target="_blank" rel="noopener">
                                 <span class="contact_icon icon_red"><i class="fa-brands fa-telegram"></i></span>
-                                <span>Hor senghong</span> 
+                                <span>Hor Senghong</span> 
                             </a>
 
-                            <a class="contact_item" href="email:horsenghong37@gmail.com">
+                            <a class="contact_item" href="mailto:horsenghong37@gmail.com">
                                 <span class="contact_icon icon_pink"><i class="fa-regular fa-envelope"></i></span>
                                 <span>horsenghong37@gmail.com</span> 
                             </a>
@@ -155,6 +155,31 @@
                     </section>
                 </div>
             </div>
+
+            <!-- Send Message Form -->
+            <section class="booking-panel mb-5">
+                <h4 class="fw-bold mb-3"><i class="fa-solid fa-paper-plane text-danger me-2"></i>Send Us a Message</h4>
+                <form id="contactForm" class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="contactName" class="form-label">Your Name</label>
+                        <input type="text" id="contactName" class="form-control bg-dark text-light border-secondary" placeholder="Enter your name" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="contactEmail" class="form-label">Email Address</label>
+                        <input type="email" id="contactEmail" class="form-control bg-dark text-light border-secondary" placeholder="you@example.com" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="contactMessage" class="form-label">Message</label>
+                        <textarea id="contactMessage" rows="4" class="form-control bg-dark text-light border-secondary" placeholder="Ask about tickets, showtimes, or group bookings..." required></textarea>
+                    </div>
+                    <div class="col-12 d-flex align-items-center gap-3 flex-wrap">
+                        <button type="submit" class="btn btn-danger fw-bold px-4">Send Message</button>
+                        <span id="contactSuccessMsg" class="text-success fw-semibold d-none">
+                            <i class="fa-solid fa-circle-check me-1"></i>Thank you! Your message has been sent.
+                        </span>
+                    </div>
+                </form>
+            </section>
         </div>
     </main>
 
@@ -222,6 +247,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/movie-data.js"></script>
     <script src="./js/app.js"></script>
 
 </body>
