@@ -120,10 +120,24 @@ body {
 }
 
 .header-bar {
-  margin-top: 0px;
-  background-color: rgb(83, 15, 15);
-  padding-top: 6px;
-  font-size: 20px;
+  margin-top: 20px !important;
+  padding: 12px 16px !important;
+  min-height: 46px !important;
+  height: auto !important;
+  background-color: rgb(83, 15, 15) !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 30 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.header-bar marquee {
+  display: block !important;
+  width: 100% !important;
+  color: #ffffff !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
 }
 
 .rule {
