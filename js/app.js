@@ -79,6 +79,37 @@
     }
   }
 
+  function setBackgroundScrollLocked(locked) {
+    document.documentElement.classList.toggle("no-scroll", Boolean(locked));
+    document.body.classList.toggle("no-scroll", Boolean(locked));
+  }
+
+  function getBookingsCount() {
+    const bookings = readStorage(STORAGE_KEYS.BOOKINGS, []);
+    return Array.isArray(bookings) ? bookings.length : 0;
+  }
+
+  function syncBellBadge() {
+    const bellIcon = document.querySelector(".header-right .fa-bell");
+    const bellBtn = bellIcon ? bellIcon.closest("button") : null;
+    if (!bellBtn) return;
+
+    bellBtn.classList.add("position-relative");
+    let badge = bellBtn.querySelector(".notif-count-badge");
+    if (!badge) {
+      const dot = bellBtn.querySelector(".rounded-circle");
+      if (dot) dot.remove();
+      badge = document.createElement("span");
+      badge.className =
+        "notif-count-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger";
+      bellBtn.appendChild(badge);
+    }
+
+    const count = getBookingsCount();
+    badge.textContent = String(count);
+    badge.classList.toggle("d-none", count <= 0);
+  }
+
   function getCurrentLang() {
     return localStorage.getItem(STORAGE_KEYS.LANG) || "english";
   }
@@ -295,6 +326,7 @@
     if (bodyEl) bodyEl.innerHTML = htmlBody;
     const modalEl = document.getElementById("relaxInfoModal");
     if (modalEl && window.bootstrap && window.bootstrap.Modal) {
+      setBackgroundScrollLocked(true);
       window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
   }
@@ -339,6 +371,15 @@
       }
     });
 
+    // Lock / unlock scroll for all Bootstrap modals across every page
+    document.addEventListener("shown.bs.modal", () => setBackgroundScrollLocked(true));
+    document.addEventListener("hidden.bs.modal", () => {
+      if (!document.querySelector(".modal.show")) {
+        setBackgroundScrollLocked(false);
+      }
+    });
+    window.addEventListener("storage", syncBellBadge);
+
     // Theme toggle
     const moonIcon = document.querySelector(".header-right .fa-moon, .header-right .fa-sun");
     const themeBtn = moonIcon ? moonIcon.closest("button") : null;
@@ -376,11 +417,13 @@
       });
     }
 
-    // Bell notifications + recent bookings
+    // Bell badge + notifications + recent bookings
+    syncBellBadge();
     const bellIcon = document.querySelector(".header-right .fa-bell");
     const bellBtn = bellIcon ? bellIcon.closest("button") : null;
     if (bellBtn) {
       bellBtn.addEventListener("click", () => {
+        syncBellBadge();
         const bookings = readStorage(STORAGE_KEYS.BOOKINGS, []);
         const bookingHtml = bookings.length
           ? `<h6 class="fw-bold text-warning mt-3">Your Ticket Bookings (${bookings.length})</h6>
@@ -1199,6 +1242,7 @@
         const bookings = readStorage(STORAGE_KEYS.BOOKINGS, []);
         bookings.unshift(booking);
         writeStorage(STORAGE_KEYS.BOOKINGS, bookings);
+        syncBellBadge();
 
         const receiptBody = document.getElementById("bookingReceiptBody");
         if (receiptBody) {
@@ -1243,6 +1287,7 @@
 
         const receiptModal = document.getElementById("bookingReceiptModal");
         if (receiptModal && window.bootstrap && window.bootstrap.Modal) {
+          setBackgroundScrollLocked(true);
           window.bootstrap.Modal.getOrCreateInstance(receiptModal).show();
         } else {
           showToast(`Booking ${booking.bookingCode} confirmed!`);

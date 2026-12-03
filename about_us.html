@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About us</title>
-    <!-- link bootstrap -->
+    <title>About Us - Relax Cinema Cambodia</title>
+    <!-- Link Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- link Icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <!-- link font -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="./css/">
-    <link rel="stylesheet" href="./css/">
+    <!-- Link Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Link Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <header class="main-header sticky-top" data-bs-theme="dark">
+    <header class="main-header" data-bs-theme="dark">
         <div class="container">
             <div class="row align-items-center g-2 py-2">
-
                 <!-- Logo -->
                 <div class="col-5 col-lg-3">
                     <div class="brand_logo">
@@ -29,7 +27,7 @@
                     </div>
                 </div>
 
-                <!-- Search: លើទូរសព្ទចុះទៅជួរក្រោម -->
+                <!-- Search -->
                 <div class="col-8 col-lg-4 order-3 order-lg-2 mx-auto">
                     <div class="search-box">
                         <input type="search" class="search" placeholder="Search by name movie, category...">
@@ -55,7 +53,7 @@
                             </button>
                         </a>
 
-                        <button class="btn btn-secondary position-relative">
+                        <button class="btn btn-secondary position-relative" id="notifBtn">
                             <i class="fa-regular fa-bell"></i>
                             <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
                         </button>
@@ -65,8 +63,7 @@
                             <option value="khmer">ភាសាខ្មែរ</option>
                         </select>
 
-                        <button class="btn btn-secondary"><i class="fa-solid fa-moon"></i></button>
-
+                        <button class="btn btn-secondary" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
                     </div>
                 </div>
             </div>
@@ -88,77 +85,107 @@
         </div>
     </header>
 
-    <main>
-        <div class="about_image">
-            
-        </div>
-        
-        <div class="container p-3">
-            <nav class="navbar ">
-                <ul class="navbar-nav flex-row gap-2 fs-5 fw-bold">
-                    <li class="nav-item"><a class="nav-link" href="./index.html">Home </a></li>
-                    <li class="nav-item"><a class="nav-link" href="./about_us.html"> <span style="color: white; font-size: 20px;">/ About Us</span> </a></li>
-                </ul>
-            </nav>
+    <main class="about-main pb-5">
+        <div class="container">
+            <!-- Hero Intro Card -->
+            <div class="about-card mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <span class="badge bg-danger px-3 py-2 rounded-pill mb-3">
+                            <i class="fa-solid fa-clapperboard me-1"></i> ABOUT RELAX CINEMA
+                        </span>
+                        <h2 class="fw-bold mb-3">About Us - Relax Cinema Cambodia</h2>
+                        <p class="fs-5 mb-3">
+                            Welcome to <strong>Relax Cinema Cambodia</strong>, your destination for an amazing movie experience!
+                        </p>
+                        <p class="mb-4">
+                            Relax Cinema is a modern cinema platform designed to help users easily explore movies, check showtimes, discover cinema locations, and enjoy seamless ticket booking. We focus on bringing the best of <strong>Korean and American movies</strong> together in one place.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="./list_moives.html" class="btn btn-danger px-4 py-2 fw-bold rounded-pill">
+                                <i class="fa-solid fa-film me-2"></i>Explore Movies
+                            </a>
+                            <a href="./location.html" class="btn btn-outline-danger px-4 py-2 fw-bold rounded-pill about-outline-btn">
+                                <i class="fa-solid fa-location-dot me-2"></i>Our Cinemas
+                            </a>
+                        </div>
+                    </div>
 
-            <div class="content_text">
-                <h3 class="text_header">About Us - Relax Cinema Cambodia</h3>
-                <p class="content_subtitle">
-                    Welcome to <strong>Relax Cinema Cambodia</strong>, your destination for an amazing movie experience!
-                </p>
-                <p class="content_subtitle">
-                    Relax Cinema is a cinema website designed to help users easily explore movies, discover cinemas, <br> and enjoy entertainment. Our platform focuses on bringing the best of Korean and American movies together in one place.
-                </p>
-
-                <div class="content_image">
-                    <img src="./image/a887f62c-a304-4cb4-b984-1cde2538f482.webp" alt="hall cinema">
+                    <div class="col-lg-6">
+                        <div class="about-img-wrap">
+                            <img src="./image/a887f62c-a304-4cb4-b984-1cde2538f482.webp" alt="Relax Cinema Hall" class="img-fluid rounded-4 shadow w-100">
+                        </div>
+                    </div>
                 </div>
+            </div>
 
-                <p class="sentence">
-                    Our website provides several useful sections, including:
-                    <ul class="sentence">
-                        <li>Home: Explore our website and discover featured movies.</li>
-                        <li>Movie: Browse and search for your favorite movies.</li>
-                        <li>Cinema: Find cinema information and locations.</li>
-                        <li>Food & Beverage (F&B): Explore food and drinks available at the cinema.</li>
-                        <li>Upcoming Movies: Discover movies coming soon</li>
-                        <li>Ticket: Access the ticket section for movie tickets.</li>
-                    </ul>
-                </p>
-
-                <div class="content_team">
-                    <h3>Our Team</h3>
-                    <p class="sentence">
-                        Relax Cinema Cambodia was developed by a team of 3 members:
-                        <ul>
-                            <li>Mut Bunleab</li>
-                            <li>Leat Lisa</li>
-                            <li>Hor Senghong</li>
+            <!-- 3 Feature Cards: What We Offer, Our Team, Our Mission -->
+            <div class="row g-4 mb-4">
+                <!-- What We Offer -->
+                <div class="col-lg-4">
+                    <div class="about-subcard h-100">
+                        <div class="about-icon-badge mb-3">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">What We Offer</h4>
+                        <p class="mb-3">Our website provides complete features for movie lovers:</p>
+                        <ul class="about-list ps-0 mb-0">
+                            <li><i class="fa-solid fa-check text-danger me-2"></i><strong>Home:</strong> Featured & trending movies.</li>
+                            <li><i class="fa-solid fa-check text-danger me-2"></i><strong>Movie:</strong> Browse & search favorite films.</li>
+                            <li><i class="fa-solid fa-check text-danger me-2"></i><strong>Cinema:</strong> Locations & screen formats.</li>
+                            <li><i class="fa-solid fa-check text-danger me-2"></i><strong>F&amp;B:</strong> Popcorn, snacks & drink combos.</li>
+                            <li><i class="fa-solid fa-check text-danger me-2"></i><strong>UpComing:</strong> Discover movies coming soon.</li>
+                            <li><i class="fa-solid fa-check text-danger me-2"></i><strong>Ticket:</strong> Fast online seat booking.</li>
                         </ul>
-                        We worked together to plan, design, and develop this project. Each member contributed their skills, ideas, and effort to build the website. <br>
-                        Through this project, we improved our programming skills, teamwork, problem-solving, and communication. <br>    
-                        We believe that teamwork and creativity are important for building a successful project.
-                    </p>
+                    </div>
                 </div>
 
-                <hr>
-
-                <div class="content_mission">
-                    <h3>Our Mission</h3>
-                    <p class="sentence">
-                        Our mission is to make finding movies and enjoying cinema entertainment easier, more convenient, and more enjoyable for everyone.
-                    </p>
+                <!-- Our Team -->
+                <div class="col-lg-4">
+                    <div class="about-subcard h-100">
+                        <div class="about-icon-badge mb-3">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">Our Team</h4>
+                        <p class="mb-3">Relax Cinema Cambodia was planned, designed, and developed by a team of 3 members:</p>
+                        <div class="d-flex flex-column gap-2 mb-3">
+                            <div class="team-member-pill"><i class="fa-solid fa-user-tie text-danger me-2"></i><strong>Mut Bunleab</strong></div>
+                            <div class="team-member-pill"><i class="fa-solid fa-user-tie text-danger me-2"></i><strong>Leat Lisa</strong></div>
+                            <div class="team-member-pill"><i class="fa-solid fa-user-tie text-danger me-2"></i><strong>Hor Senghong</strong></div>
+                        </div>
+                        <p class="mb-0">
+                            Through teamwork, creativity, and problem-solving, we built this platform to deliver a clean and user-friendly cinema experience.
+                        </p>
+                    </div>
                 </div>
 
-                <div class="content_team text-center fs-3 mt-4">
-                    <i class="fa-regular fa-heart"></i>
-                    <h3>RELAX CINEMA CAMBODIA</h3>
-                    <p class="sentence">
-                        Relax, Enjoy, and Experience the Magic of Movies! <br>
-                        Thank you!💌
-                    </p>
-                    <a href="./movies.html" class="btn btn-outline-light btn-sm mt-2">Explore Tri-Cinematics Catalog</a>
+                <!-- Our Mission -->
+                <div class="col-lg-4">
+                    <div class="about-subcard h-100">
+                        <div class="about-icon-badge mb-3">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">Our Mission</h4>
+                        <p class="mb-3">
+                            Our mission is to make finding movies, checking showtimes, and enjoying cinema entertainment easier, faster, and more enjoyable for everyone.
+                        </p>
+                        <p class="mb-0">
+                            Whether you love action blockbusters, emotional dramas, or thrilling sci-fi adventures, <strong>Relax Cinema Cambodia</strong> is here to make every visit unforgettable.
+                        </p>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Bottom Banner -->
+            <div class="about-card text-center py-4">
+                <i class="fa-solid fa-heart text-danger fs-2 mb-2"></i>
+                <h3 class="fw-bold mb-2">RELAX CINEMA CAMBODIA</h3>
+                <p class="fs-5 mb-3">
+                    Relax, Enjoy, and Experience the Magic of Movies! Thank you! 💌
+                </p>
+                <a href="./list_moives.html" class="btn btn-danger px-4 py-2 fw-bold rounded-pill">
+                    <i class="fa-solid fa-ticket me-2"></i>Book Your Movie Now
+                </a>
             </div>
         </div>
     </main>
@@ -166,7 +193,6 @@
     <footer data-bs-theme="dark">
         <div class="container">
             <div class="row g-4 main_footer">
-
                 <div class="col-6 col-md-4 footer_left">
                     <h4 class="footer_title">Company</h4>
                     <div class="footer_brand">
@@ -177,19 +203,19 @@
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="./about_us.html"><i class="fa-solid fa-users"></i> About Us</a></li>
                         <li class="nav-item"><a class="nav-link" href="./contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
-                        <li class="nav-item"><a class="nav-link" href="./location.html"> <i class="fa-solid fa-location-crosshairs"></i>Location Cinema</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./location.html"><i class="fa-solid fa-location-crosshairs"></i> Location Cinema</a></li>
                     </ul>
                 </div>
 
                 <div class="col-6 col-md-4 footer_center">
-                        <h4 class="footer_title">Prime Menu</h4>
-                        <ul class="navbar-nav">
-                            <li class="nav-item"><a class="nav-link" href="./index.html"> <i class="fa-solid fa-house"></i> Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="./list_moives.html"><i class="fa-regular fa-circle-play"></i> Movie</a></li>
-                            <li class="nav-item"><a class="nav-link" href="./location.html"> <i class="fa-solid fa-location-dot"></i>Cinema</a></li>
-                            <li class="nav-item"><a class="nav-link" href="./F&B.html"><i class="fa-solid fa-utensils"></i> F&B</a></li>
-                            <li class="nav-item"><a class="nav-link" href="./moive_coming.html"> <i class="fa-solid fa-video"></i>UpComing</a></li>
-                        </ul>
+                    <h4 class="footer_title">Prime Menu</h4>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./list_moives.html"><i class="fa-regular fa-circle-play"></i> Movie</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./location.html"><i class="fa-solid fa-location-dot"></i> Cinema</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./F&B.html"><i class="fa-solid fa-utensils"></i> F&B</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./moive_coming.html"><i class="fa-solid fa-video"></i> UpComing</a></li>
+                    </ul>
                 </div>
                 
                 <div class="col-12 col-md-4 footer_right">
@@ -207,7 +233,6 @@
                         <a class="footer_icon" href="https://apps.apple.com/us/app/imposter-game-fakeit/id6749012623" aria-label="ios"><i class="fa-brands fa-apple"></i></a>
                         <a class="footer_icon" href="https://play.google.com/store/apps" aria-label="android"><i class="fa-brands fa-android"></i></a>
                     </div>
-                        
                 </div>
             </div>
         </div>
@@ -223,12 +248,11 @@
             </nav>
         </div>
         <hr>
-         <div class="license"> Copyrights &copy; 2026 Relax Cinema Cambodia. <br> All rights reserved</div>
+        <div class="license">Copyrights &copy; 2026 Relax Cinema Cambodia. <br> All rights reserved</div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./js/movie-data.js"></script>
     <script src="./js/app.js"></script>
-
 </body>
 </html>
