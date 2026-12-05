@@ -1611,6 +1611,7 @@ body.modal-lock {
   margin-bottom: 12px !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
   overflow: hidden !important;
 }
