@@ -14,7 +14,7 @@
   <!-- link font -->
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Angkor&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap"
@@ -60,7 +60,6 @@
                 <span class="d-none d-xl-inline">Ticket</span>
               </button>
             </a>
-
 
             <a href="./fav_movie.html">
               <button class="btn btn-secondary">
@@ -111,16 +110,17 @@
         </ul>
       </nav>
     </div>
-  </header>
 
-  <div class="header-bar">
-    <marquee scrollamount="10">Welcome to My Relax Cinema, Enjoy it</marquee>
-  </div>
+    <!-- Fixed Marquee Bar inside Header -->
+    <div class="header-bar">
+      <marquee scrollamount="10">Welcome to My Relax Cinema, Enjoy it</marquee>
+    </div>
+  </header>
 
   <main>
     <div class="main_hero">
-      <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000"
-        data-bs-pause="false" aria-label="Featured promotions">
+      <div id="heroCarousel" class="carousel slide carousel-fade relax-centered-banner" data-bs-ride="carousel"
+        data-bs-interval="5000" data-bs-pause="false" aria-label="Featured promotions">
 
         <div class="carousel-indicators">
           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
@@ -135,58 +135,44 @@
         <div class="carousel-inner">
 
           <div class="carousel-item active" data-bs-interval="5000">
-            <div class="hero_bg" style="background-image: url('./image/place_cinema.jpg');"></div>
-            <div class="hero_front">
-              <img src="./image/place_cinema.jpg" class="hero_img" style="--ratio: 1.42;"
-                alt="Relax Cinema - Movie Time">
-            </div>
+            <img src="./image/place_cinema.jpg" class="relax-banner-img" alt="Relax Cinema - Movie Time">
           </div>
 
           <div class="carousel-item" data-bs-interval="5000">
-            <div class="hero_bg" style="background-image: url('./image/relax_cinema.png');">
-            </div>
-            <div class="hero_front">
-              <img src="./image/relax_cinema.png" class="hero_img" style="--ratio: 1;" alt="Year End Combo only $8.99">
-            </div>
+            <img src="./image/relax_cinema.png" class="relax-banner-img" alt="Year End Combo only $8.99">
           </div>
 
           <div class="carousel-item" data-bs-interval="5000">
-            <div class="hero_bg" style="background-image: url('./image/32cf6833-43ac-4f36-b89a-65b34a1e117f.webp');">
-            </div>
-            <div class="hero_front">
-              <img src="./image/32cf6833-43ac-4f36-b89a-65b34a1e117f.webp" class="hero_img" style="--ratio: 1.08;"
-                alt="Year End Combo only $8.99">
-            </div>
+            <img src="./image/32cf6833-43ac-4f36-b89a-65b34a1e117f.webp" class="relax-banner-img"
+              alt="Year End Combo only $8.99">
           </div>
 
           <div class="carousel-item" data-bs-interval="5000">
-            <div class="hero_bg" style="background-image: url('./image/431a381f-7463-43ad-9b71-e5eea3673a24.webp');">
-            </div>
-            <div class="hero_front">
-              <img src="./image/431a381f-7463-43ad-9b71-e5eea3673a24.webp" class="hero_img" style="--ratio: 1.08;"
-                alt="Every Tuesday buy 1 get 1 free ticket">
-            </div>
+            <img src="./image/431a381f-7463-43ad-9b71-e5eea3673a24.webp" class="relax-banner-img"
+              alt="Every Tuesday buy 1 get 1 free ticket">
           </div>
 
           <div class="carousel-item" data-bs-interval="5000">
-            <div class="hero_bg" style="background-image: url('./image/Gemini_Generated_Image_u4qk5qu4qk5qu4qk.jpg');">
-            </div>
-            <div class="hero_front">
-              <img src="./image/Gemini_Generated_Image_u4qk5qu4qk5qu4qk.jpg" class="hero_img" style="--ratio: 1.08;"
-                alt="Every Tuesday buy 1 get 1 free ticket">
-            </div>
+            <img src="./image/Gemini_Generated_Image_u4qk5qu4qk5qu4qk.jpg" class="relax-banner-img"
+              alt="Every Tuesday buy 1 get 1 free ticket">
           </div>
 
           <div class="carousel-item" data-bs-interval="5000">
-            <div class="hero_bg" style="background-image: url('./image/Gemini_Generated_Image_faijpmfaijpmfaij.jpg');">
-            </div>
-            <div class="hero_front">
-              <img src="./image/Gemini_Generated_Image_faijpmfaijpmfaij.jpg" class="hero_img" style="--ratio: 1.08;"
-                alt="Every Tuesday buy 1 get 1 free ticket">
-            </div>
+            <img src="./image/Gemini_Generated_Image_faijpmfaijpmfaij.jpg" class="relax-banner-img"
+              alt="Every Tuesday buy 1 get 1 free ticket">
           </div>
 
         </div>
+
+        <button class="carousel-control-prev relax-nav-btn" type="button" data-bs-target="#heroCarousel"
+          data-bs-slide="prev" aria-label="Previous Slide">
+          <span class="relax-nav-circle"><i class="fa-solid fa-chevron-left"></i></span>
+        </button>
+
+        <button class="carousel-control-next relax-nav-btn" type="button" data-bs-target="#heroCarousel"
+          data-bs-slide="next" aria-label="Next Slide">
+          <span class="relax-nav-circle"><i class="fa-solid fa-chevron-right"></i></span>
+        </button>
       </div>
     </div>
 
@@ -344,7 +330,6 @@
 
             </div>
           </div>
-
 
         </section>
 

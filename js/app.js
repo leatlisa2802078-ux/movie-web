@@ -234,13 +234,19 @@
 
   function createHomeCard(movie, showRating = false) {
     const fav = isFavorite(movie.id);
-    const genres = Array.isArray(movie.genres) ? movie.genres.join(" • ") : "";
+    const genres = Array.isArray(movie.genres) ? movie.genres.join(", ") : "";
+    const yearGenreText = [movie.year, genres].filter(Boolean).join(" • ");
+    const dateText = movie.releaseDate || "Today";
+    const durationText = movie.duration || "";
+
     return `
       <div class="col-6 col-md-4 col-lg-3">
-        <div class="hero_box h-100">
-          <div class="hero_image position-relative">
-            <a href="./moive_detail_trailer.html?id=${encodeURIComponent(movie.id)}" class="movie-card-link h-100">
-              <img src="${escapeHtml(movie.poster)}" alt="${escapeHtml(movie.title)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_POSTER}'">
+        <article class="card_box hero_box h-100">
+          <div class="card_image hero_image position-relative">
+            <a href="./moive_detail_trailer.html?id=${encodeURIComponent(movie.id)}" class="movie-card-link">
+              <div class="box_image">
+                <img src="${escapeHtml(movie.poster)}" alt="${escapeHtml(movie.title)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_POSTER}'">
+              </div>
             </a>
             <span class="poster-format-badge ${getFormatClass(movie.format)}">${escapeHtml(movie.format || "2D")}</span>
             <button type="button"
@@ -251,16 +257,19 @@
             </button>
           </div>
           <a href="./moive_detail_trailer.html?id=${encodeURIComponent(movie.id)}" class="movie-card-link d-block">
-            <div class="hero_des d-flex justify-content-between align-items-center mt-2">
-              <h4 class="hero_titleMovie mb-0 text-truncate">${escapeHtml(movie.title)}</h4>
-              <span class="hero_screen ${getFormatClass(movie.format)}">${escapeHtml(movie.format || "2D")}</span>
+            <div class="box_text">
+              <div class="box_detail card-hover-meta">
+                <span class="text_date">${escapeHtml(dateText)}</span>
+                ${durationText ? `<span class="box_duration duration-pill">${escapeHtml(durationText)}</span>` : ""}
+              </div>
+              <div class="text_yearMovies hero_type">${escapeHtml(yearGenreText)}</div>
+              <h4 class="text_titleMovie hero_titleMovie mb-0">${escapeHtml(movie.title)}</h4>
+              <div class="hero_rating card-hover-rating">
+                <i class="fa-solid fa-star"></i> ${escapeHtml(movie.rating ?? "N/A")}/10
+              </div>
             </div>
-            ${showRating
-        ? `<div class="hero_rating mt-1"><i class="fa-solid fa-star"></i> ${escapeHtml(movie.rating ?? "N/A")}/10</div>`
-        : `<div class="hero_type mt-1">${escapeHtml(genres)}</div>`
-      }
           </a>
-        </div>
+        </article>
       </div>
     `;
   }
@@ -362,6 +371,20 @@
     }
   }
 
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    document.body.classList.toggle("light-theme", isLight);
+    document.documentElement.setAttribute("data-bs-theme", isLight ? "light" : "dark");
+    localStorage.setItem(STORAGE_KEYS.THEME, isLight ? "light" : "dark");
+
+    document
+      .querySelectorAll(".header-right .fa-moon, .header-right .fa-sun, #themeToggleBtn i")
+      .forEach(icon => {
+        icon.classList.toggle("fa-moon", !isLight);
+        icon.classList.toggle("fa-sun", isLight);
+      });
+  }
+
   function initGlobalUI() {
     const currentFile = window.location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".nav-row .nav-link").forEach(link => {
@@ -371,7 +394,6 @@
       }
     });
 
-    // Lock / unlock scroll for all Bootstrap modals across every page
     document.addEventListener("shown.bs.modal", () => setBackgroundScrollLocked(true));
     document.addEventListener("hidden.bs.modal", () => {
       if (!document.querySelector(".modal.show")) {
@@ -380,30 +402,22 @@
     });
     window.addEventListener("storage", syncBellBadge);
 
-    // Theme toggle
-    const moonIcon = document.querySelector(".header-right .fa-moon, .header-right .fa-sun");
-    const themeBtn = moonIcon ? moonIcon.closest("button") : null;
+    // Theme toggle (Universal Event Delegation - works on every page)
     const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
-    if (savedTheme === "light") {
-      document.body.classList.add("light-theme");
-      document.documentElement.setAttribute("data-bs-theme", "light");
-      if (moonIcon) {
-        moonIcon.classList.remove("fa-moon");
-        moonIcon.classList.add("fa-sun");
-      }
-    }
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const isLight = document.body.classList.toggle("light-theme");
-        document.documentElement.setAttribute("data-bs-theme", isLight ? "light" : "dark");
-        localStorage.setItem(STORAGE_KEYS.THEME, isLight ? "light" : "dark");
-        const icon = themeBtn.querySelector("i");
-        if (icon) {
-          icon.classList.toggle("fa-moon", !isLight);
-          icon.classList.toggle("fa-sun", isLight);
-        }
-      });
-    }
+    applyTheme(savedTheme);
+
+    document.addEventListener("click", e => {
+      const headerControl = e.target.closest(".header-right button, .header-right a, #themeToggleBtn");
+      if (!headerControl) return;
+      const hasThemeIcon =
+        headerControl.id === "themeToggleBtn" ||
+        headerControl.querySelector(".fa-moon, .fa-sun, [data-icon='moon'], [data-icon='sun']");
+      if (!hasThemeIcon) return;
+
+      e.preventDefault();
+      const nextTheme = document.body.classList.contains("light-theme") ? "dark" : "light";
+      applyTheme(nextTheme);
+    });
 
     // Language selector
     const langSelect = document.querySelector(".header-right #language");
@@ -970,39 +984,106 @@
     const lang = getCurrentLang();
     const plotText = lang === "khmer" && movie.overviewKm ? movie.overviewKm : movie.overview || "";
     const genresText = Array.isArray(movie.genres) ? movie.genres.join(" • ") : "";
+    const backdropUrl = movie.backdrop || movie.poster || "./image/place_cinema.jpg";
+    const scoreValue = movie.rating ?? "8.5";
+    const ratingsCount = movie.ratingsCount || "1.2M ratings";
+    const directorName = movie.director || "Christopher Nolan";
+    const languageName = movie.language || "English";
 
+    detailRoot.classList.remove("detail-hero");
     detailRoot.innerHTML = `
-      <div class="row g-4 align-items-center">
-        <div class="col-12 col-md-4 col-lg-3">
-          <img src="${escapeHtml(movie.poster)}" alt="${escapeHtml(movie.title)}" class="detail-poster" onerror="this.onerror=null;this.src='${FALLBACK_POSTER}'">
-        </div>
-        <div class="col-12 col-md-8 col-lg-9">
-          <div class="d-flex flex-wrap gap-2 mb-2">
-            <span class="detail-badge text-warning"><i class="fa-solid fa-star"></i> ${escapeHtml(movie.rating ?? "N/A")}/10</span>
-            <span class="detail-badge ${getFormatClass(movie.format)}">${escapeHtml(movie.format || "2D")}</span>
-            <span class="detail-badge">${escapeHtml(movie.ageRating || "PG-13")}</span>
-            <span class="detail-badge">${escapeHtml(movie.country || "")}</span>
-            <span class="detail-badge">${escapeHtml(movie.duration || "")}</span>
-            <span class="detail-badge">${escapeHtml(movie.releaseDate || "")}</span>
+      <div class="dark-detail-card">
+        <div class="dark-detail-bg" style="background-image: url('${escapeHtml(backdropUrl)}');"></div>
+        <div class="dark-detail-overlay"></div>
+
+        <div class="dark-detail-inner">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-4 col-lg-3 text-center">
+              <img src="${escapeHtml(movie.poster)}" alt="${escapeHtml(movie.title)}" class="detail-poster-img" onerror="this.onerror=null;this.src='${FALLBACK_POSTER}'">
+            </div>
+
+            <div class="col-12 col-md-8 col-lg-9">
+              <div class="detail-badges mb-3">
+                <span class="badge-pill badge-rating">
+                  <i class="fa-solid fa-star text-warning"></i> <strong>${escapeHtml(scoreValue)}</strong><span class="opacity-75">/10</span>
+                </span>
+                <span class="badge-pill">
+                  <i class="fa-solid fa-shield-halved"></i> ${escapeHtml(movie.ageRating || "PG-13")}
+                </span>
+                <span class="badge-pill">
+                  <i class="fa-regular fa-calendar"></i> ${escapeHtml(movie.year || "2026")}
+                </span>
+                <span class="badge-pill">
+                  <i class="fa-regular fa-clock"></i> ${escapeHtml(movie.duration || "2h 15m")}
+                </span>
+                <span class="badge-pill">
+                  <i class="fa-regular fa-calendar-check"></i> ${escapeHtml(movie.releaseDate || "")}
+                </span>
+              </div>
+
+              <h1 class="detail-movie-title">
+                ${escapeHtml(movie.title)} <span class="detail-year-text">(${escapeHtml(movie.year || "")})</span>
+              </h1>
+              <div class="detail-genres mb-3">${escapeHtml(genresText)}</div>
+
+              <p class="detail-short-desc mb-4">${escapeHtml(plotText)}</p>
+
+              <ul class="detail-meta-list mb-4">
+                <li>
+                  <i class="fa-solid fa-user-tie"></i>
+                  <span>Director: <strong>${escapeHtml(directorName)}</strong></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-users"></i>
+                  <span>Cast: <strong>${escapeHtml((movie.cast || []).join(", ") || "TBA")}</strong></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-half-stroke"></i>
+                  <span>Runtime: <strong>${escapeHtml(movie.duration || "TBA")}</strong></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-globe"></i>
+                  <span>Language: <strong>${escapeHtml(languageName)}</strong></span>
+                </li>
+              </ul>
+
+              <div class="detail-action-buttons">
+                <button type="button" id="watchTrailerBtn" class="btn-detail-trailer">
+                  <i class="fa-solid fa-play"></i> Watch Trailer
+                </button>
+                <button type="button" id="detailFavBtn" class="btn-detail-fav ${fav ? "is-favorited" : ""}">
+                  <i class="${fav ? "fa-solid text-danger" : "fa-regular"} fa-heart"></i>
+                  <span>${fav ? "Favorited" : "Add to Favorites"}</span>
+                </button>
+                <a href="#bookingSection" class="btn-detail-book">
+                  <i class="fa-solid fa-ticket"></i> ${isUpcoming ? "Coming Soon Info" : "Book Tickets"}
+                </a>
+              </div>
+            </div>
           </div>
-          <h1 class="fw-bold mb-2">${escapeHtml(movie.title)} <span class="text-secondary fs-4">(${escapeHtml(movie.year || "")})</span></h1>
-          <p class="text-warning fw-semibold mb-3">${escapeHtml(genresText)}</p>
-          <p class="mb-3" style="font-size:1.03rem;color:#e9dada;">${escapeHtml(plotText)}</p>
-          ${movie.overviewKm && lang !== "khmer"
-        ? `<p class="mb-3 small text-secondary">${escapeHtml(movie.overviewKm)}</p>`
-        : ""
-      }
-          <p class="mb-4"><strong>Cast:</strong> <span class="text-light">${escapeHtml((movie.cast || []).join(", ") || "TBA")}</span></p>
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" id="watchTrailerBtn" class="btn btn-danger fw-bold px-4">
-              <i class="fa-solid fa-play me-2"></i>Watch Trailer
-            </button>
-            <button type="button" id="detailFavBtn" class="btn ${fav ? "btn-light text-danger" : "btn-outline-light"} fw-bold px-4">
-              <i class="${fav ? "fa-solid" : "fa-regular"} fa-heart me-2"></i>${fav ? "Favorited" : "Add to Favorites"}
-            </button>
-            <a href="#bookingSection" class="btn btn-warning fw-bold px-4 text-dark">
-              <i class="fa-solid fa-ticket me-2"></i>${isUpcoming ? "Coming Soon Info" : "Book Seats"}
-            </a>
+
+          <div class="about-movie-card mt-4">
+            <div class="row g-3 align-items-center">
+              <div class="col-12 col-md-9">
+                <h4 class="about-movie-heading">
+                  <i class="fa-solid fa-clapperboard"></i> About This Movie
+                </h4>
+                <p class="about-movie-text mb-0">
+                  ${escapeHtml(plotText)}
+                </p>
+              </div>
+              <div class="col-12 col-md-3 about-score-box">
+                <div class="about-score-number">${escapeHtml(scoreValue)}<small>/10</small></div>
+                <div class="about-stars text-warning my-1">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="about-ratings-count">(${escapeHtml(ratingsCount)})</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1012,8 +1093,8 @@
     if (detailFavBtn) {
       detailFavBtn.addEventListener("click", () => {
         const nowFav = toggleFavorite(movie.id);
-        detailFavBtn.className = `btn ${nowFav ? "btn-light text-danger" : "btn-outline-light"} fw-bold px-4`;
-        detailFavBtn.innerHTML = `<i class="${nowFav ? "fa-solid" : "fa-regular"} fa-heart me-2"></i>${nowFav ? "Favorited" : "Add to Favorites"}`;
+        detailFavBtn.classList.toggle("is-favorited", nowFav);
+        detailFavBtn.innerHTML = `<i class="${nowFav ? "fa-solid text-danger" : "fa-regular"} fa-heart"></i><span>${nowFav ? "Favorited" : "Add to Favorites"}</span>`;
       });
     }
 
