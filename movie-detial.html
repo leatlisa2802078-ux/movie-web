@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details and Trailer</title>
+    <!-- link bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- link Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- link font -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style_listmoives.css">
+
+</head>
+<body>
+    <header class="main-header sticky-top" data-bs-theme="dark">
+        <div class="container">
+            <div class="row align-items-center g-2 py-2">
+
+                <!-- Logo -->
+                <div class="col-5 col-lg-3">
+                    <div class="brand_logo">
+                        <a href="./index.html" class="header-icon">
+                            <i class="fa-solid fa-film"></i>
+                            relax <span>Cinema</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Search: លើទូរសព្ទចុះទៅជួរក្រោម -->
+                <div class="col-8 col-lg-4 order-3 order-lg-2">
+                    <div class="search-box">
+                        <input type="search" class="search" placeholder="Search by name movie, category...">
+                        <a href="#" class="search-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-7 col-lg-5 order-2 order-lg-3">
+                    <div class="header-right">
+                        <a href="./ticket.html">
+                            <button class="btn btn-secondary">
+                            <i class="fa-solid fa-ticket"></i>
+                            <span class="d-none d-xl-inline">Ticket</span>
+                            </button>
+                        </a>
+
+                        <a href="./fav_movie.html">
+                            <button class="btn btn-secondary">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                        </a>
+
+                        <button class="btn btn-secondary position-relative">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                        </button>
+
+                        <select name="language" id="language">
+                            <option value="english">English</option>
+                            <option value="khmer">ភាសាខ្មែរ</option>
+                        </select>
+
+                        <button class="btn btn-secondary"><i class="fa-solid fa-moon"></i></button>   
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="rule">
+
+        <!-- Nav links -->
+        <div class="container">
+            <nav class="navbar">
+                <ul class="navbar-nav nav-row flex-row justify-content-center w-100">
+                    <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./list_moives.html"><i class="fa-regular fa-circle-play"></i> Movie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./location.html"><i class="fa-solid fa-location-dot"></i> Cinema</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./F&B.html"><i class="fa-solid fa-utensils"></i> F&B</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./moive_coming.html"><i class="fa-solid fa-video"></i> UpComing</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="py-4">
+        <div class="container">
+            <nav class="mb-3" aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="./index.html" class="text-warning text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="./list_moives.html" class="text-warning text-decoration-none">Movies</a></li>
+                    <li class="breadcrumb-item active text-light" id="detailBreadcrumbTitle" aria-current="page">Movie Details</li>
+                </ol>
+            </nav>
+
+            <!-- Movie Detail Hero -->
+            <section id="movieDetailRoot" class="detail-hero mb-4"></section>
+
+            <!-- Trailer Section -->
+            <section id="trailerSection" class="booking-panel mb-4 d-none">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h4 class="mb-0 fw-bold"><i class="fa-brands fa-youtube text-danger me-2"></i>Official Trailer</h4>
+                    <div class="d-flex gap-2">
+                        <a id="trailerExternalLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">
+                            <i class="fa-solid fa-up-right-from-square me-1"></i> Open in YouTube
+                        </a>
+                        <button type="button" id="closeTrailerBtn" class="btn btn-sm btn-outline-danger">Close</button>
+                    </div>
+                </div>
+                <div class="ratio ratio-16x9 rounded overflow-hidden border border-secondary">
+                    <iframe id="trailerIframe" src="" title="Movie Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- Ticket Booking & Seat Selection -->
+            <section id="bookingSection" class="booking-panel mb-5">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1"><i class="fa-solid fa-couch text-danger me-2"></i>Book Tickets &amp; Select Seats</h3>
+                        <p class="text-secondary mb-0">Choose your cinema branch, showtime, ticket type, and seats.</p>
+                    </div>
+                    <span class="badge text-bg-danger fs-6" id="bookingStatusBadge">Now Booking</span>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Left: Showtime & Seat Selection -->
+                    <div class="col-12 col-lg-7">
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-6">
+                                <label for="bookingCinema" class="form-label fw-semibold">Cinema Branch</label>
+                                <select id="bookingCinema" class="form-select bg-dark text-light border-secondary"></select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="bookingDate" class="form-label fw-semibold">Show Date</label>
+                                <input type="date" id="bookingDate" class="form-control bg-dark text-light border-secondary">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="bookingFormat" class="form-label fw-semibold">Screen Format</label>
+                                <select id="bookingFormat" class="form-select bg-dark text-light border-secondary">
+                                    <option value="2D">2D (Standard)</option>
+                                    <option value="3D">3D (+$1.00 / person)</option>
+                                    <option value="IMAX">IMAX (+$2.50 / person)</option>
+                                    <option value="4DX">4DX (+$4.00 / person)</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="bookingTicketType" class="form-label fw-semibold">Ticket Type</label>
+                                <select id="bookingTicketType" class="form-select bg-dark text-light border-secondary">
+                                    <option value="Adult">Adult ($5.50 base • 1 person)</option>
+                                    <option value="Child">Child ($3.00 base • 1 person)</option>
+                                    <option value="Couple">Couple ($9.50 base • 2 persons)</option>
+                                    <option value="Family">Family ($15.00 base • 4 persons)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold d-block">Select Showtime</label>
+                            <div id="showtimePills" class="d-flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Interactive Seat Map -->
+                        <div class="p-3 rounded-3 border border-secondary bg-black bg-opacity-25">
+                            <div class="cinema-screen">SCREEN</div>
+                            <div id="seatGrid" class="seat-grid mb-3"></div>
+                            <div class="seat-legend">
+                                <span><span class="seat-legend-box" style="background:#3b1919;border:1px solid #7a4b4b;"></span>Available</span>
+                                <span><span class="seat-legend-box" style="background:#3b1919;border:1px solid #d4af37;"></span>VIP Row (E-F)</span>
+                                <span><span class="seat-legend-box" style="background:#e50914;border:1px solid #fff;"></span>Selected</span>
+                                <span><span class="seat-legend-box" style="background:#2b2222;border:1px solid #443333;"></span>Occupied</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Combo & Order Summary -->
+                    <div class="col-12 col-lg-5">
+                        <div class="p-4 rounded-3 border border-secondary bg-black bg-opacity-25 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h4 class="fw-bold mb-3"><i class="fa-solid fa-receipt text-warning me-2"></i>Booking Summary</h4>
+                                <div class="mb-3">
+                                    <label for="bookingCombo" class="form-label fw-semibold">Add Food &amp; Drink Combo</label>
+                                    <select id="bookingCombo" class="form-select bg-dark text-light border-secondary"></select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="customerName" class="form-label fw-semibold">Your Name</label>
+                                    <input type="text" id="customerName" class="form-control bg-dark text-light border-secondary" placeholder="Enter your full name">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="customerPhone" class="form-label fw-semibold">Phone Number</label>
+                                    <input type="tel" id="customerPhone" class="form-control bg-dark text-light border-secondary" placeholder="e.g. 096 123 4567">
+                                </div>
+
+                                <hr class="border-secondary">
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Movie:</span>
+                                    <strong id="summaryMovie">-</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Cinema:</span>
+                                    <strong id="summaryCinema" class="text-end">-</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Date &amp; Time:</span>
+                                    <strong id="summaryDateTime">-</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Selected Seats:</span>
+                                    <strong id="summarySeats" class="text-warning">None</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Tickets Subtotal:</span>
+                                    <strong id="summaryTicketCost">$0.00</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">F&amp;B Combo:</span>
+                                    <strong id="summaryComboCost">$0.00</strong>
+                                </div>
+                                <hr class="border-secondary">
+                                <div class="d-flex justify-content-between align-items-center fs-5">
+                                    <span class="fw-bold">Total:</span>
+                                    <span class="fw-bold text-warning fs-4" id="summaryTotal">$0.00</span>
+                                </div>
+                            </div>
+
+                            <button type="button" id="confirmBookingBtn" class="btn btn-danger btn-lg w-100 fw-bold mt-4">
+                                <i class="fa-solid fa-ticket me-2"></i>Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Movies -->
+            <section class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0"><i class="fa-solid fa-film text-danger me-2"></i>More Movies You May Like</h4>
+                    <a href="./list_moives.html" class="hero_icon">View All <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                <div class="row g-3" id="relatedMoviesContainer"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Booking Receipt Modal -->
+    <div class="modal fade" id="bookingReceiptModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border-danger">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-circle-check text-success me-2"></i>Booking Confirmed!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="bookingReceiptBody"></div>
+                <div class="modal-footer border-secondary">
+                    <a href="./list_moives.html" class="btn btn-outline-light">Browse More Movies</a>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer data-bs-theme="dark">
+        <div class="container">
+            <div class="row g-4 main_footer">
+
+                <div class="col-6 col-md-4 footer_left">
+                    <h4 class="footer_title">Company</h4>
+                    <div class="footer_brand">
+                        <p>Relax Cinema Cambodia <br> The Best from Korean &amp; American</p>
+                        <p>Open Daily : Mon - sun</p>
+                        <p>Open : 9am - 10pm</p>
+                    </div>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="./about_us.html"><i class="fa-solid fa-users"></i> About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./location.html"> <i class="fa-solid fa-location-crosshairs"></i>Location Cinema</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-4 footer_center">
+                        <h4 class="footer_title">Prime Menu</h4>
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="./index.html"> <i class="fa-solid fa-house"></i> Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="./list_moives.html"><i class="fa-regular fa-circle-play"></i> Movie</a></li>
+                            <li class="nav-item"><a class="nav-link" href="./location.html"> <i class="fa-solid fa-location-dot"></i>Cinema</a></li>
+                            <li class="nav-item"><a class="nav-link" href="./F&B.html"><i class="fa-solid fa-utensils"></i> F&B</a></li>
+                            <li class="nav-item"><a class="nav-link" href="./moive_coming.html"> <i class="fa-solid fa-video"></i>UpComing</a></li>
+                        </ul>
+                </div>
+                
+                <div class="col-12 col-md-4 footer_right">
+                    <h4 class="footer_title">Follow Our Social Media</h4>
+                    <div class="footer_logoIcon">
+                        <a class="footer_icon" href="https://web.facebook.com/?_rdc=1&_rdr#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a class="footer_icon" href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a class="footer_icon" href="https://www.tiktok.com/en/" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a class="footer_icon" href="https://www.youtube.com/@Netflix" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a class="footer_icon" href="https://web.telegram.org/k/" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+
+                    <h4 class="footer_title">Get New Moive</h4>
+                    <div class="footer_logoIcon">
+                        <a class="footer_icon" href="https://apps.apple.com/us/app/imposter-game-fakeit/id6749012623" aria-label="ios"><i class="fa-brands fa-apple"></i></a>
+                        <a class="footer_icon" href="https://play.google.com/store/apps" aria-label="android"><i class="fa-brands fa-android"></i></a>
+                    </div>
+                        
+                </div>
+            </div>
+        </div>
+        
+        <div class="privacy">
+            <nav class="navbar">
+                <ul class="navbar-nav flex-row flex-wrap justify-content-center gap-2 gap-md-5 w-100">
+                    <li class="nav-item"><a class="nav-link" href="#">License</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Terms of Service</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Privacy &amp; Policy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Promotions</a></li>
+                </ul>
+            </nav>
+        </div>
+        <hr>
+         <div class="license"> Copyrights &copy; 2026 Relax Cinema Cambodia. <br> All rights reserved</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/movie-data.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

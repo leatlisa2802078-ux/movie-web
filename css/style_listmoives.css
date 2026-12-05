@@ -1,0 +1,456 @@
+.main_hero {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px 30px;
+  margin-bottom: -20px;
+}
+
+.main_option {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.option_letter {
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.option_letter span {
+  font-size: 20px;
+}
+
+/* ============== Box Date =========== */
+.date-wrapper {
+  max-width: 1400px;
+  width: 100%;
+  padding: 0 40px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.main_date {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  padding: 16px 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.main_date::-webkit-scrollbar {
+  display: none;
+}
+
+.date_box {
+  flex: 0 0 120px;
+  height: 90px;
+  background-color: rgba(24, 24, 28, 0.9);
+  border: 1px solid #6b7280;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.date_box:hover {
+  border-color: #ff3b55;
+  transform: translateY(-2px);
+}
+
+.date_box.active {
+  border: 2px solid #ff3b55;
+  background-color: rgba(127, 29, 29, 0.92);
+}
+
+.date_text {
+  color: #e5e7eb;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.date_num {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.date_box.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+  .date-wrapper {
+    padding: 0 20px;
+  }
+
+  .main_date {
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .date_box {
+    flex: 0 0 90px;
+    height: 85px;
+    border-radius: 10px;
+  }
+
+  .date_text {
+    font-size: 14px;
+  }
+
+  .date_num {
+    font-size: 21px;
+  }
+}
+
+/* ============== Movie Cards =========== */
+.card_body {
+  max-width: 1230px;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+@media (max-width: 576.98px) {
+  .card_body {
+    padding: 0 20px;
+  }
+}
+
+.card_box {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+}
+
+.card_box:hover {
+  transform: translateY(-8px);
+}
+
+.card_image {
+  position: relative;
+}
+
+.box_image {
+  width: 93%;
+  margin: auto;
+  height: 320px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.box_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card_box:hover .box_image img {
+  transform: scale(1.05);
+}
+
+.box_iconImage {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 500;
+  top: 10px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.box_iconImage span {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(24, 24, 27, 0.9);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.box_iconImage .box_screen {
+  text-align: center;
+  min-width: 45px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  background-color: rgba(24, 24, 27, 0.9);
+}
+
+.box_iconImage .box_heart {
+  text-align: center;
+  width: 32px;
+  height: 32px;
+  line-height: 26px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: rgba(24, 24, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: 0.2s ease;
+}
+
+.box_iconImage .box_heart i {
+  font-size: 17px;
+  color: #ff3b55;
+}
+
+.box_heart:hover {
+  background-color: #ffffff;
+  border-color: #ff3b55;
+}
+
+.box_heart:hover i {
+  color: #dc2626;
+}
+
+/* ============== Color Icon Screen ============== */
+.format-2d {
+  color: #ffffff;
+}
+
+.format-3d {
+  color: #facc15;
+}
+
+.format-imax {
+  color: #38bdf8;
+}
+
+.format-4dx {
+  color: #fb923c;
+}
+
+/* ============== Card Text & Buttons =========== */
+.box_text {
+  height: auto;
+  padding: 15px;
+  color: #111827;
+  line-height: 1.75;
+}
+
+.box_detail {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.text_duration {
+  width: 40%;
+  height: 100%;
+  padding: 4px 8px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 10px;
+  color: #facc15;
+  border: 1px solid #f59e0b;
+  background-color: #291616;
+}
+
+/* Default / Light surface: ច្បាស់លើផ្ទៃស */
+.text_date {
+  width: 60%;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.65;
+}
+
+.text_titleMovie {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+.text_yearMovies {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4b5563;
+  line-height: 1.65;
+}
+
+/* Dark / Red theme: ប្តូរអក្សរក្នុង card ទៅជាភ្លឺច្បាស់ */
+body.dark-mode .box_text,
+body[data-bs-theme="dark"] .box_text,
+body:not(.light-theme) .box_text {
+  color: #f9fafb;
+}
+
+body.dark-mode .text_titleMovie,
+body[data-bs-theme="dark"] .text_titleMovie,
+body:not(.light-theme) .text_titleMovie {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .text_date,
+body[data-bs-theme="dark"] .text_date,
+body:not(.light-theme) .text_date {
+  color: #e5e7eb;
+}
+
+body.dark-mode .text_yearMovies,
+body[data-bs-theme="dark"] .text_yearMovies,
+body:not(.light-theme) .text_yearMovies {
+  color: #d1d5db;
+}
+
+/* ប៊ូតុងឱ្យច្បាស់ទាំងលើផ្ទៃស ខ្មៅ និងក្រហម */
+.btn-trailer,
+.watch-trailer-btn {
+  background-color: #e11d48;
+  color: #ffffff;
+  border: 1.5px solid #fda4af;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.btn-favorite,
+.add-favorite-btn {
+  background-color: #1f2937;
+  color: #ffffff;
+  border: 1.5px solid #f3f4f6;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.btn-book,
+.book-seats-btn {
+  background-color: #facc15;
+  color: #111827;
+  border: 1.5px solid #fef08a;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.btn-trailer:hover,
+.watch-trailer-btn:hover,
+.btn-favorite:hover,
+.add-favorite-btn:hover,
+.btn-book:hover,
+.book-seats-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* =============== Favorite Movie ============== */
+.fav_text {
+  width: 100%;
+  height: 600px;
+  line-height: 600px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* ===== Movie Detail Hero (#movieDetailRoot) ===== */
+#movieDetailRoot,
+.detail-hero {
+  background: linear-gradient(135deg, #1b1214 0%, #141418 100%) !important;
+  color: #f9fafb !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+}
+
+#movieDetailRoot h1,
+#movieDetailRoot h2,
+#movieDetailRoot h3,
+.detail-hero h1,
+.detail-hero h2,
+.detail-hero h3 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+#movieDetailRoot p,
+.detail-hero p {
+  color: #f1f5f9 !important;
+  font-size: 15.5px !important;
+  line-height: 1.85 !important;
+  opacity: 1 !important;
+}
+
+#movieDetailRoot .text-secondary,
+#movieDetailRoot .text-muted,
+.detail-hero .text-secondary,
+.detail-hero .text-muted {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+#movieDetailRoot .btn,
+.detail-hero .btn {
+  font-weight: 600 !important;
+  border-width: 1.5px !important;
+}
+
+#movieDetailRoot .btn-danger,
+.detail-hero .btn-danger {
+  background-color: #e11d48 !important;
+  border-color: #fda4af !important;
+  color: #ffffff !important;
+}
+
+#movieDetailRoot .btn-warning,
+.detail-hero .btn-warning {
+  background-color: #facc15 !important;
+  border-color: #fef08a !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+#movieDetailRoot .btn-outline-light,
+#movieDetailRoot .btn-secondary,
+.detail-hero .btn-outline-light,
+.detail-hero .btn-secondary {
+  background-color: #27272a !important;
+  border-color: #d4d4d8 !important;
+  color: #ffffff !important;
+}
+
+/* បិទការ scroll ផ្ទៃខាងក្រោយពេល modal បើក */
+body.modal-open,
+body.modal-lock {
+  overflow: hidden !important;
+}
+
+/* Breadcrumb Active Title & Divider */
+.breadcrumb-item.active,
+#detailBreadcrumbTitle,
+#detailBreadcrumbTitle.text-light {
+  color: #ffffff !important;
+  background-color: #24191b !important;
+  padding: 2px 10px !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: #9ca3af !important;
+  font-weight: 600 !important;
+}

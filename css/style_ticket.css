@@ -1,0 +1,347 @@
+/* ========== Ticket Section & Oversized Banner Fix ========== */
+.ticket-hero-banner,
+.ticket_banner,
+.ticket-banner-wrap img,
+.ticket_banner_wrap img,
+.movie_ticket > img,
+.ticket_card > img,
+main > img:first-of-type {
+  display: block;
+  max-width: 920px;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  margin: 0 auto 24px;
+  border-radius: 16px;
+}
+
+.movie_ticket {
+  max-width: 1300px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 20px 30px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.movie_ticketTitle {
+  text-align: center;
+}
+
+.movie_ticketTitle h4 {
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.movie_ticketTitle i {
+  color: rgb(213, 77, 100);
+}
+
+.ticket_subtitle {
+  color: yellow;
+  font-size: 15px;
+  padding-bottom: 20px;
+}
+
+/* ========== Body Card ============ */
+.ticket_card {
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.ticket_body {
+  width: 100%;
+  height: 100%;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.ticket_body:hover {
+  transform: translateY(-8px);
+}
+
+.ticket_img {
+  width: 100%;
+  height: 320px;
+  margin-top: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ticket_img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ticket_text {
+  padding-top: 10px;
+  line-height: 1.3;
+}
+
+.ticket_body:hover .ticket_img img {
+  transform: scale(1.05);
+}
+
+.ticket_header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.text_title {
+  font-size: 23px;
+  margin: 0;
+}
+
+.text_age {
+  min-width: 75px;
+  padding: 5px 10px;
+  font-size: 13px;
+  text-align: center;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  color: #22c55e;
+  margin-bottom: 7px;
+}
+
+.text_price {
+  font-size: 20px;
+  font-weight: 600;
+  color: yellowgreen;
+}
+
+@media (max-width: 575.98px) {
+  .movie_ticket {
+    padding: 15px;
+  }
+
+  .ticket_text {
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .ticket_header {
+    gap: 2px 8px;
+  }
+
+  .ticket_header .text_title {
+    font-size: 17.5px;
+  }
+
+  .text_age {
+    font-size: 0.85rem;
+  }
+
+  .ticket_img {
+    height: 220px;
+  }
+
+  .dis_subtitle {
+    font-size: 20px;
+  }
+}
+
+/* =============== Cinema Subtitle & Promo ============== */
+.dis_subtitle {
+  font-weight: 600;
+  margin: 20px 0;
+}
+
+.dis_subtitle i {
+  color: red;
+  font-size: 25px;
+}
+
+.home_promo {
+  overflow: hidden;
+  background-color: rgb(91, 25, 25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+}
+
+.home_promo_img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home_promo_body {
+  padding: 24px;
+}
+
+.home_promo_body h2 {
+  margin: 8px 0;
+  font-weight: 800;
+}
+
+.home_promo_body p {
+  color: rgb(230, 205, 205);
+}
+
+.home_promo_price {
+  margin-bottom: 14px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #f5c518;
+}
+
+.home_promo_price span {
+  font-size: 18px;
+  color: gray;
+}
+
+.home_menu i {
+  color: green;
+  font-size: 20px;
+}
+
+.main_scroll {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+/* ===================== Menu Food & Drink =============== */
+.food_p {
+  font-size: 15px;
+  color: gray;
+  margin-top: -10px;
+}
+
+@media (max-width: 576.98px) {
+  .food_p {
+    font-size: 15px;
+    margin-top: -10px;
+  }
+
+  .home_promo {
+    width: 90%;
+    margin: auto;
+  }
+
+  .nav_bg {
+    margin-left: 20px;
+  }
+}
+
+.menu_food {
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 10px 20px;
+}
+
+.menu_logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.menu_logo i {
+  color: red;
+}
+
+.food_body {
+  max-width: 1300px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.food_card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 7px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.food_card:hover {
+  transform: translateY(-8px);
+}
+
+.food_bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.food_img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.food_img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  transition: transform 0.4s ease;
+}
+
+.food_card:hover .food_img img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 576.98px) {
+  .menu_food {
+    padding: 10px;
+  }
+
+  .menu_logo {
+    font-size: 22px;
+  }
+
+  .home_promo_body {
+    padding: 16px;
+  }
+}
+
+.food_text {
+  width: 100%;
+  height: auto;
+  padding: 10px 7px;
+}
+
+.food_title {
+  font-weight: 600;
+}
+
+.food_subtitle {
+  font-size: 16px;
+  color: gray;
+}
+
+.foot_price {
+  color: yellow;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.foot_price span {
+  font-size: 15px;
+  color: gray;
+}
